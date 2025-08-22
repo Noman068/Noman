@@ -1,0 +1,71 @@
+<div class="contact-details-container">
+ 
+    <div class="contact-details">
+       @if (contact) {
+ 
+    <div class="contact-header">
+      <h2 class="contact-name">{{ contact.name }}</h2>
+      <div class="contact-badges">
+        @for (group of contact.groups; track group) {
+          <span 
+            class="badge"
+            [class.favourite]="group === 'Favourites'"
+            [class.group]="group !== 'Favourites'">
+            {{ group === 'Favourites' ? 'Favourites' : group }}
+          </span>
+        }
+      </div>
+    </div>
+
+    
+    <div class="contact-info">
+      <div class="info-item">
+        <span class="label">Phone:</span>
+        <span class="value">{{ contact.phone }}</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="label">Email:</span>
+        <span class="value">{{ contact.email }}</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="label">Gender:</span>
+        <span class="value">{{ contact.gender }}</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="label">Address:</span>
+        <span class="value">{{ contact.address }}</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="label">ID:</span>
+        <span class="value">{{ contact.id }}</span>
+      </div>
+    </div>
+
+    
+    <div class="group-management">
+      <h3>Manage Groups</h3>
+      <div class="group-buttons">
+        @for (group of groups; track group) {
+          <button 
+            [class]="getGroupButtonClass(group)"
+            (click)="onGroupToggle(group)"
+            class="group-btn">
+            {{ getGroupButtonText(group) }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+   @else {
+    <div class="no-selection">
+      <div class="no-selection-content">
+        <h3>Select a Contact</h3>
+        <p>Choose a contact from the list to view their details and manage their groups.</p>
+      </div>
+    </div>
+  }
+</div>
